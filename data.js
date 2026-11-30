@@ -95,7 +95,7 @@ function vendorIdForCategory(category) {
 
 const IMAGE_MAP = {
   // Vegetables
-  'Ripe Tomatoes': 'images/clean_tomato.jpg?v=5',
+  'Ripe Tomatoes': 'images/tomato.jpg?v=5',
   'Carrots': 'images/clean_carrot.jpg?v=5',
   'Broccoli': 'images/clean_broccoli.jpg?v=5',
   'Baby Spinach': 'images/clean_spinach.jpg?v=5',
