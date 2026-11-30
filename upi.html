@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Grocery UPI Simulation</title>
+  <link rel="stylesheet" href="upi.css">
+</head>
+<body>
+
+  <div class="box">
+    <h3>Customer Checkout</h3>
+    <p class="small-text">Order <span id="order-id">Waiting for order</span> - Total: <b id="order-total">₹0.00</b></p>
+    <hr>
+
+    
+    <div id="payment-form">
+      
+      <div class="tab-row">
+        <button class="tab-btn active-tab" id="btn-upi" onclick="showUpiTab()">UPI ID</button>
+        <button class="tab-btn" id="btn-qr" onclick="showQrTab()">QR Code</button>
+      </div>
+
+      
+      <div id="upi-box">
+        <label>Enter UPI ID:</label>
+        <input type="text" id="upi-input" value="student@okicici">
+        <p class="hint">Tip: Type <b>fail@upi</b> to test a failed payment.</p>
+      </div>
+
+      <div id="qr-box" style="display: none;">
+        <img id="qr-image" alt="QR code for the current demo order">
+        <p class="hint" id="qr-status">This QR shows order details only; payment is simulated.</p>
+      </div>
+
+      <button class="green-btn" id="pay-button" onclick="payNow()" disabled>Pay ₹0.00</button>
+    </div>
+
+    
+    <div id="loading-box" style="display: none;">
+      <h4>Processing Payment...</h4>
+      <p class="small-text">Please wait 5 seconds...</p>
+    </div>
+
+    
+    <div id="success-box" style="display: none;">
+      <h4 class="green-text">✓ Payment Successful!</h4>
+      <p class="small-text" id="txn-text">Transaction ID: </p>
+      <button class="outline-btn" onclick="window.location.href='order.html'">Continue to Order Confirmation</button>
+    </div>
+
+    
+    <div id="failed-box" style="display: none;">
+      <h4 class="red-text">✕ Payment Failed!</h4>
+      <p class="small-text">Insufficient balance or wrong UPI ID.</p>
+      <button class="green-btn" onclick="resetApp()">Retry Payment</button>
+    </div>
+  </div>
+
+  
+  <div class="box">
+    <h3>Vendor Dashboard</h3>
+    <p class="small-text">Incoming Order <span id="vendor-order-id">—</span> (<b id="vendor-total">₹0.00</b>)</p>
+    <hr>
+    <p>Status: <b id="vendor-status" class="orange-text">Pending</b></p>
+    <p class="small-text" id="vendor-txn">Waiting for customer...</p>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="upi.js"></script>
+</body>
+</html>

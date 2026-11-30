@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="paymentoption.css">
+    <title>Checkout · The Good Neighbour</title>
+</head>
+<body>
+<div class="payment-container">
+    <a class="back-link" href="cart.html">← Back to cart</a>
+    <h1>The Good Neighbour</h1>
+    <p class="checkout-intro">Review your delivery details and choose how to pay.</p>
+
+    <div class="address-display-box">
+        <div class="address-header">
+            <span class="address-title">📍 Delivering To</span>
+            <button type="button" class="btn-change-address" id="changeAddressBtn">Edit</button>
+        </div>
+        <p class="address-text" id="displayAddress">Add your delivery address to continue.</p>
+    </div>
+
+    <h2>Choose Payment Method</h2>
+    <form id="paymentForm">
+        <div class="payment-options">
+            <label class="option-card" for="method-upi">
+                <input type="radio" id="method-upi" name="paymentMethod" value="upi">
+                <span class="custom-radio"></span>
+                <div class="option-details">
+                    <span class="option-title">UPI (GPay, PhonePe, Paytm)</span>
+                    <span class="option-desc">Pay instantly via your UPI ID</span>
+                </div>
+            </label>
+            <label class="option-card" for="method-card">
+                <input type="radio" id="method-card" name="paymentMethod" value="card">
+                <span class="custom-radio"></span>
+                <div class="option-details">
+                    <span class="option-title">Credit / Debit Card</span>
+                    <span class="option-desc">Continue to secure card checkout</span>
+                </div>
+            </label>
+            <label class="option-card" for="method-cod">
+                <input type="radio" id="method-cod" name="paymentMethod" value="cod">
+                <span class="custom-radio"></span>
+                <div class="option-details">
+                    <span class="option-title">Cash on Delivery / Pay on delivery</span>
+                    <span class="option-desc">Pay with cash upon delivery</span>
+                </div>
+            </label>
+        </div>
+
+        <div id="cod-details" class="dynamic-content">
+            <p class="cod-text">ℹ️ An additional verification code might be sent via SMS to confirm your order upon delivery.</p>
+        </div>
+
+        <div class="cost-summary-box" aria-live="polite">
+            <div class="cost-row"><span>Items subtotal</span><span id="itemsSubtotal">₹0.00</span></div>
+            <div class="cost-row"><span>Discount</span><span id="discountAmount">−₹0.00</span></div>
+            <div class="cost-row"><span>Delivery</span><span id="deliveryCharge">₹0.00</span></div>
+            <hr class="summary-divider">
+            <div class="cost-row total-row"><span>Total</span><span id="totalCostDisplay">₹0.00</span></div>
+        </div>
+
+        <button type="submit" class="btn-proceed" id="submitOrderBtn">Choose a payment method</button>
+    </form>
+</div>
+<script src="data.js"></script>
+<script src="paymentoption.js"></script>
+</body>
+</html>

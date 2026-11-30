@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product</title>
+    <!-- css imports -->
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="product.css">
+    <style>
+        .product-details {
+            max-width: 1180px;
+            margin: 42px auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 36px;
+            align-items: start;
+        }
+        .product-images img {
+            display: none;
+            width: 100%;
+            max-height: 480px;
+            object-fit: contain;
+            border-radius: 16px;
+            background: #F4F7F4;
+        }
+        .product-images img.active { display: block; }
+        .details {
+            padding: 30px;
+            border-radius: 16px;
+            background: #FFFFFF;
+            box-shadow: 0 8px 26px rgba(38, 48, 31, 0.08);
+        }
+        .product-brand { color: #26301f; font: 700 2rem Georgia, serif; }
+        .product-short-des, .vendor-byline, .des { color: #6e7568; line-height: 1.65; }
+        .vendor-byline { margin: 10px 0 18px; font-weight: 600; }
+        .details .btn { margin: 14px 8px 0 0; padding: 12px 18px; border: 0; border-radius: 8px; cursor: pointer; }
+        .details .cart-btn { background: #285C3B; color: #FFFFFF; }
+        .details .btn:not(.cart-btn) { background: #F4F7F4; color: #285C3B; }
+        .detail-des { max-width: 1180px; margin: 0 auto 34px; padding: 0 24px; }
+        @media (max-width: 760px) {
+            .product-details { grid-template-columns: 1fr; gap: 20px; margin: 24px auto; }
+            .details { padding: 22px; }
+        }
+    </style>
+    <!-- ---- -->
+</head>
+<body>
+    <nav class="navbar"></nav>
+
+    <section class="product-details">
+        <div class="image-slider">
+            <div class="product-images">
+                <img id="product-image" src="images/clean_tomato.jpg" alt="" class="active">
+            </div>
+        </div>
+
+        <div class="details">
+            <p class="product-sub-heading"></p>
+            <h1 class="product-brand">Loading product…</h1>
+            <p class="vendor-byline"></p>
+            <p class="product-short-des"></p>
+            <div class="product-pricing">
+                <span class="product-price"></span>
+                <span class="product-actual-price"></span>
+                <span class="product-discount"></span>
+            </div>
+            <label class="quantity-label" for="product-quantity">Quantity</label>
+            <input id="product-quantity" class="product-quantity" type="number" min="1" step="1" value="1" required>
+            
+            <button type="button" class="btn cart-btn">Add to cart</button>
+            <button type="button" class="btn wishlist-action-btn">Add to wishlist</button>
+        </div>
+        
+    </section>
+    <p id="product-error" class="product-error" hidden>We could not find that product. <a href="category.html">Browse all products</a>.</p>
+
+    <section class="detail-des">
+        <h2 class="heading">description</h2>
+        <p class="des">Lorem ipsum dolor sit amet consectetur adipisicing elit. Architecto obcaecati eligendi possimus inventore mollitia soluta! Cum amet ullam error, odio natus reprehenderit laborum quae quidem expedita doloribus esse reiciendis! Quis?</p>
+    </section>
+<!-- card -->
+    <section class="product">
+        <h2 class="product-category">Shirts</h2>
+        <button class="pre-btn" aria-label="Previous products">‹</button>
+        <button class="nxt-btn" aria-label="Next products">›</button>
+
+        <div class="product-container">
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="discount-tag">50% off</span>
+                    <img src="public/img/card1.png" alt="" class="product-thumb">
+                    <button class="card-btn">add to wishlist</button>
+                </div>
+
+                <div class="product-info">
+                    <h2 class="product-brand">brand</h2>
+                    <p class="product-short-des">a short line about the cloth..</p>
+                    <span class="price">$20</span><span class="actual-price">$40</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="discount-tag">50% off</span>
+                    <img src="public/img/card2.png" alt="" class="product-thumb">
+                    <button class="card-btn">add to wishlist</button>
+                </div>
+
+                <div class="product-info">
+                    <h2 class="product-brand">brand</h2>
+                    <p class="product-short-des">a short line about the cloth..</p>
+                    <span class="price">$20</span><span class="actual-price">$40</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="discount-tag">50% off</span>
+                    <img src="public/img/card3.png" alt="" class="product-thumb">
+                    <button class="card-btn">add to wishlist</button>
+                </div>
+
+                <div class="product-info">
+                    <h2 class="product-brand">brand</h2>
+                    <p class="product-short-des">a short line about the cloth..</p>
+                    <span class="price">$20</span><span class="actual-price">$40</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="discount-tag">50% off</span>
+                    <img src="public/img/card4.png" alt="" class="product-thumb">
+                    <button class="card-btn">add to wishlist</button>
+                </div>
+
+                <div class="product-info">
+                    <h2 class="product-brand">brand</h2>
+                    <p class="product-short-des">a short line about the cloth..</p>
+                    <span class="price">$20</span><span class="actual-price">$40</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="discount-tag">50% off</span>
+                    <img src="public/img/card5.png" alt="" class="product-thumb">
+                    <button class="card-btn">add to wishlist</button>
+                </div>
+
+                <div class="product-info">
+                    <h2 class="product-brand">brand</h2>
+                    <p class="product-short-des">a short line about the cloth..</p>
+                    <span class="price">$20</span><span class="actual-price">$40</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="discount-tag">50% off</span>
+                    <img src="public/img/card6.png" alt="" class="product-thumb">
+                    <button class="card-btn">add to wishlist</button>
+                </div>
+
+                <div class="product-info">
+                    <h2 class="product-brand">brand</h2>
+                    <p class="product-short-des">a short line about the cloth..</p>
+                    <span class="price">$20</span><span class="actual-price">$40</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="discount-tag">50% off</span>
+                    <img src="public/img/card7.png" alt="" class="product-thumb">
+                    <button class="card-btn">add to wishlist</button>
+                </div>
+
+                <div class="product-info">
+                    <h2 class="product-brand">brand</h2>
+                    <p class="product-short-des">a short line about the cloth..</p>
+                    <span class="price">$20</span><span class="actual-price">$40</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="discount-tag">50% off</span>
+                    <img src="public/img/card8.png" alt="" class="product-thumb">
+                    <button class="card-btn">add to wishlist</button>
+                </div>
+
+                <div class="product-info">
+                    <h2 class="product-brand">brand</h2>
+                    <p class="product-short-des">a short line about the cloth..</p>
+                    <span class="price">$20</span><span class="actual-price">$40</span>
+                </div>
+            </div>
+
+        </div>
+      </section>       
+      <section class="product">
+        <h2 class="product-category">Shoes</h2>
+        <button class="pre-btn" aria-label="Previous products">‹</button>
+        <button class="nxt-btn" aria-label="Next products">›</button>
+
+        <div class="product-container">
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="discount-tag">50% off</span>
+                    <img src="public/img/card1.png" alt="" class="product-thumb">
+                    <button class="card-btn">add to wishlist</button>
+                </div>
+
+                <div class="product-info">
+                    <h2 class="product-brand">brand</h2>
+                    <p class="product-short-des">a short line about the cloth..</p>
+                    <span class="price">$20</span><span class="actual-price">$40</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="discount-tag">50% off</span>
+                    <img src="public/img/card2.png" alt="" class="product-thumb">
+                    <button class="card-btn">add to wishlist</button>
+                </div>
+
+                <div class="product-info">
+                    <h2 class="product-brand">brand</h2>
+                    <p class="product-short-des">a short line about the cloth..</p>
+                    <span class="price">$20</span><span class="actual-price">$40</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="discount-tag">50% off</span>
+                    <img src="public/img/card3.png" alt="" class="product-thumb">
+                    <button class="card-btn">add to wishlist</button>
+                </div>
+
+                <div class="product-info">
+                    <h2 class="product-brand">brand</h2>
+                    <p class="product-short-des">a short line about the cloth..</p>
+                    <span class="price">$20</span><span class="actual-price">$40</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="discount-tag">50% off</span>
+                    <img src="public/img/card4.png" alt="" class="product-thumb">
+                    <button class="card-btn">add to wishlist</button>
+                </div>
+
+                <div class="product-info">
+                    <h2 class="product-brand">brand</h2>
+                    <p class="product-short-des">a short line about the cloth..</p>
+                    <span class="price">$20</span><span class="actual-price">$40</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="discount-tag">50% off</span>
+                    <img src="public/img/card5.png" alt="" class="product-thumb">
+                    <button class="card-btn">add to wishlist</button>
+                </div>
+
+                <div class="product-info">
+                    <h2 class="product-brand">brand</h2>
+                    <p class="product-short-des">a short line about the cloth..</p>
+                    <span class="price">$20</span><span class="actual-price">$40</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="discount-tag">50% off</span>
+                    <img src="public/img/card6.png" alt="" class="product-thumb">
+                    <button class="card-btn">add to wishlist</button>
+                </div>
+
+                <div class="product-info">
+                    <h2 class="product-brand">brand</h2>
+                    <p class="product-short-des">a short line about the cloth..</p>
+                    <span class="price">$20</span><span class="actual-price">$40</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="discount-tag">50% off</span>
+                    <img src="public/img/card7.png" alt="" class="product-thumb">
+                    <button class="card-btn">add to wishlist</button>
+                </div>
+
+                <div class="product-info">
+                    <h2 class="product-brand">brand</h2>
+                    <p class="product-short-des">a short line about the cloth..</p>
+                    <span class="price">$20</span><span class="actual-price">$40</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="discount-tag">50% off</span>
+                    <img src="public/img/card8.png" alt="" class="product-thumb">
+                    <button class="card-btn">add to wishlist</button>
+                </div>
+
+                <div class="product-info">
+                    <h2 class="product-brand">brand</h2>
+                    <p class="product-short-des">a short line about the cloth..</p>
+                    <span class="price">$20</span><span class="actual-price">$40</span>
+                </div>
+            </div>
+
+        </div>
+      </section>
+
+    <footer></footer>
+
+    <!-- js imports -->
+    <script src="data.js"></script>
+    <script src="vendors.js"></script>
+    <script src="nav.js"></script>
+    <script src="footer.js"></script>
+    <script src="home.js"></script>
+    <script src="public/js/activity.js"></script>
+    <script src="product.js"></script>
+    <!-- ---- -->
+</body>
+</html>

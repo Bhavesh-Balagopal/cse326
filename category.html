@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop · The Good Neighbour</title>
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="product.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar"></nav>
+
+  <!-- Category Hero Section -->
+  <section class="page-head">
+    <div class="page-head-inner">
+      <h1 id="title">All Products</h1>
+      <p id="sub">Everything fresh,baked and handmade from our local makers</p>
+    </div>
+  </section>
+
+  <!-- Products Main Content -->
+  <section class="block">
+    <div id="chips" class="chips"></div>
+    <div class="toolbar">
+      <span id="count">Loading products....</span>
+      <select id="sort" aria-label="Sort products">
+        <option value="">Sort: Featured</option>
+        <option value="lo">Price:Low to High</option>
+        <option value="hi">Price:High to Low</option>
+      </select>
+    </div>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer></footer>
+
+  <script src="data.js"></script>
+  <script src="nav.js"></script>
+  <script src="footer.js"></script>
+  <script src="category.js"></script>
+</body>
+</html>

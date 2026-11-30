@@ -1,0 +1,314 @@
+:root {
+    --olive-dark: #285C3B;
+    --olive-medium: #285C3B;
+    --olive-light: #285C3B;
+    --olive-pale: #F4F7F4;
+    --white: #FFFFFF;
+    --gray-text: #555555;
+    --border-color: #D3DCD3;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--olive-pale);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.payment-container {
+    background-color: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(40, 92, 59, 0.15);
+    padding: 30px;
+    width: 100%;
+    max-width: 500px;
+    box-sizing: border-box;
+    animation: fadeIn 0.5s ease both;
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--olive-dark);
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.payment-container > h1 {
+    color: var(--olive-dark);
+    font-size: 25px;
+    margin: 0;
+}
+
+.checkout-intro {
+    color: var(--gray-text);
+    font-size: 14px;
+    margin: 6px 0 22px;
+}
+
+/* Address Block Styling */
+.address-display-box {
+    background-color: var(--olive-pale);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 25px;
+}
+
+.address-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.address-title {
+    font-weight: 600;
+    color: var(--olive-dark);
+    font-size: 14px;
+}
+
+.btn-change-address {
+    background: none;
+    border: none;
+    color: var(--olive-medium);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: underline;
+}
+
+.btn-change-address:hover {
+    color: var(--olive-dark);
+}
+
+.address-text {
+    margin: 0;
+    font-size: 14px;
+    color: var(--gray-text);
+    line-height: 1.5;
+    white-space: pre-wrap; /* Keeps line breaks typed by the user */
+}
+
+h2 {
+    color: var(--olive-dark);
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+    margin-top: 0;
+    font-size: 20px;
+}
+
+.payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.option-card {
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.5s ease;
+    position: relative;
+}
+
+.option-card:hover {
+    border-color: var(--olive-light);
+    background-color: rgba(40, 92, 59, 0.05);
+}
+
+.option-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.custom-radio {
+    height: 20px;
+    width: 20px;
+    background-color: var(--white);
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    margin-right: 15px;
+    display: inline-block;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.option-card input[type="radio"]:checked ~ .custom-radio {
+    border-color: var(--olive-medium);
+    background-color: var(--white);
+}
+
+.option-card input[type="radio"]:checked ~ .custom-radio::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--olive-medium);
+}
+
+.option-card.selected {
+    border-color: var(--olive-medium);
+    background-color: rgba(40, 92, 59, 0.05);
+}
+
+.option-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.option-title {
+    font-weight: 600;
+    color: var(--olive-dark);
+    transform: translateY(-3px);
+    transition: transform 0.5s ease, color 0.5s ease;
+    font-size: 15px;
+}
+
+.option-desc {
+    font-size: 13px;
+    color: var(--gray-text);
+    margin-top: 2px;
+}
+
+.dynamic-content {
+    display: none;
+    border-top: 1px dashed var(--border-color);
+    padding-top: 20px;
+    margin-top: 5px;
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.dynamic-content.active {
+    display: block;
+}
+
+.section-instruction {
+    margin: 0 0 8px 0; 
+    font-size: 14px; 
+    color: var(--gray-text);
+}
+
+.upi-input-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.upi-input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.upi-input-group input:focus {
+    border-color: var(--olive-medium);
+}
+
+.card-fields {
+    display: grid;
+    gap: 8px;
+}
+
+.card-fields label {
+    color: var(--gray-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.card-fields input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-sizing: border-box;
+    font: inherit;
+}
+
+.card-fields input:focus {
+    border-color: var(--olive-medium);
+    outline: 2px solid rgba(107, 142, 35, 0.15);
+}
+
+.card-fields-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.card-fields-row > div {
+    display: grid;
+    gap: 8px;
+}
+
+.demo-note {
+    color: var(--gray-text);
+    font-size: 12px;
+    margin: 2px 0 0;
+}
+
+.cod-text {
+    margin: 0 0 15px 0; 
+    font-size: 14px; 
+    color: var(--gray-text); 
+    line-height: 1.4;
+}
+
+.btn-proceed {
+    width: 100%;
+    background-color: var(--olive-medium);
+    color: var(--white);
+    border: none;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.5s ease, transform 0.5s ease;
+    box-shadow: 0 4px 6px rgba(40, 92, 59, 0.2);
+    margin-top: 20px;
+}
+
+.btn-proceed:hover {
+    background-color: #1e452c;
+    transform: translateY(-5px);
+}
+
+h1,
+h2,
+h3 {
+    font-family: Georgia, serif;
+}
+
+.summary-divider {
+    border: 0;
+    border-top: 1px solid var(--border-color);
+    width: 100%;
+    margin: 5px 0;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}

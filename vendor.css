@@ -1,0 +1,36 @@
+.vendor-auth-wrap {
+  min-height: 66vh;
+  padding: 48px 20px;
+  display: grid;
+  place-items: center;
+  background: #F4F7F4;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.vendor-auth-card {
+  width: min(100%, 520px);
+  background: #FFFFFF;
+  padding: clamp(24px, 5vw, 42px);
+  border-radius: 18px;
+  box-shadow: 0 12px 36px rgba(38, 48, 31, 0.1);
+  animation: vendorAuthEnter 0.5s ease both;
+}
+
+.vendor-back-link { color: #285C3B; font-weight: 600; }
+.vendor-eyebrow { margin: 28px 0 8px; color: #285C3B; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+.vendor-auth-card h1 { color: #26301f; font: 700 2rem Georgia, serif; }
+.vendor-intro { color: #6e7568; margin: 10px 0 24px; }
+.vendor-auth-tabs { display: flex; gap: 8px; border-bottom: 1px solid #e3e7df; margin-bottom: 20px; }
+.vendor-auth-tabs button { padding: 10px 16px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: #6e7568; font: 600 0.95rem "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; cursor: pointer; }
+.vendor-auth-tabs button.selected { color: #285C3B; border-bottom-color: #285C3B; }
+#vendor-form label { display: block; margin: 13px 0 6px; color: #26301f; font-size: 0.9rem; font-weight: 600; }
+#vendor-form input, #vendor-form select, #vendor-form textarea { width: 100%; padding: 11px 12px; border: 1px solid #d5dccd; border-radius: 8px; background: #fff; color: #26301f; font: 0.95rem "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
+#vendor-form input:focus, #vendor-form select:focus, #vendor-form textarea:focus { outline: 2px solid rgba(40, 92, 59, 0.18); border-color: #285C3B; }
+.vendor-form-message { min-height: 1.4em; margin: 12px 0 0; color: #a33b2c; font-size: 0.88rem; }
+.vendor-submit-btn { width: 100%; margin-top: 10px; padding: 13px; border: 0; border-radius: 8px; background: #285C3B; color: #fff; font: 700 1rem "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; cursor: pointer; transition: background-color 0.5s ease, transform 0.5s ease; }
+.vendor-submit-btn:hover { background: #1e452c; transform: translateY(-5px); }
+
+@keyframes vendorAuthEnter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}

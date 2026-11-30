@@ -1,0 +1,192 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Color Variables for easy adjustment */
+:root {
+    --bg-light: #F4F7F4;
+    --surface-white: #FFFFFF;
+    --olive-primary: #285C3B;
+    --olive-light: #285C3B;
+    --olive-pale: #F4F7F4;
+    --text-dark: #2c3516;       /* Deep olive-black for high-contrast readable text */
+    --text-muted: #606c38;      /* Muted olive-gray for secondary text/labels */
+}
+
+body {
+    background-color: var(--bg-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--text-dark);
+}
+
+.payment-container {
+    background: var(--surface-white);
+    padding: 35px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(40, 92, 59, 0.06); /* Soft olive-tinted shadow */
+    width: 100%;
+    max-width: 420px;
+    border: 1px solid var(--olive-pale);
+    animation: paymentEnter 0.5s ease both;
+}
+
+.market-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.market-header h2 {
+    color: var(--olive-primary);
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.market-header p {
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+.market-header strong {
+    color: var(--olive-primary);
+    font-size: 18px;
+}
+
+/* The interactive visual credit card */
+.visual-card {
+    background: linear-gradient(135deg, var(--olive-primary), var(--olive-light));
+    color: var(--surface-white);
+    padding: 22px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 24px rgba(40, 92, 59, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle organic card texture decoration */
+.visual-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.card-chip {
+    font-size: 26px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
+}
+
+.card-number-display {
+    font-size: 20px;
+    letter-spacing: 2.5px;
+    margin-bottom: 25px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.15);
+}
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.label {
+    font-size: 10px;
+    letter-spacing: 1px;
+    opacity: 0.85;
+    display: block;
+    margin-bottom: 4px;
+}
+
+#card-holder-preview, #card-expiry-preview {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+/* Form input elements styling */
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d0dac6;
+    background-color: var(--surface-white);
+    border-radius: 10px;
+    font-size: 15px;
+    color: var(--text-dark);
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+/* Subtle change to pale olive when user clicks inside an input */
+.input-group input:focus {
+    border-color: var(--olive-primary);
+    background-color: var(--olive-pale);
+    box-shadow: 0 0 0 3px rgba(40, 92, 59, 0.15);
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+/* Premium Primary Button */
+.pay-btn {
+    width: 100%;
+    background-color: var(--olive-primary);
+    color: var(--surface-white);
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.5s ease;
+    box-shadow: 0 4px 12px rgba(40, 92, 59, 0.2);
+}
+
+.pay-btn:hover {
+    background-color: #1e452c;
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(40, 92, 59, 0.3);
+}
+
+.pay-btn:active {
+    transform: translateY(1px);
+}
+
+h1,
+h2,
+h3 {
+    font-family: Georgia, serif;
+}
+
+@keyframes paymentEnter {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}

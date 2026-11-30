@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+        .login-container,.register-container{
+            min-height:100vh;
+            width:100%;
+            display:flex;
+            flex-wrap: wrap;
+            padding:50px;
+            justify-content: center;
+            align-items: center;
+            background-color: #E5E5E5;
+        }
+        .card{
+            min-height:auto;
+            width:500px;
+            border: none;
+            box-shadow: 0px 0px 8px rgb(0,0,0,0.3);
+            border-radius: 20px;
+            padding:40px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin:30px;
+            transition:0.4s;
+            backdrop-filter:blur(15px);
+            background-color:#F7F7F7;
+            position:relative;
+        }
+        .text-field{
+            height:40px;
+            width:80%;
+            border:1px solid #285C3B;
+            margin-bottom:20px;
+            background-color: rgb(255,255,255,0.5);
+            border-radius: 10px;
+            backdrop-filter: blur(20px);
+            font-weight: 300;
+            font-size:16.5px;
+            color:#285C3B;
+            padding:10px;
+            padding-left: 20px;
+            transition:0.3s;
+        }
+        .title{
+            font-family: Georgia, serif;
+            font-weight:600;
+            color: #285C3B;
+            font-size:40px;
+            margin-bottom:40px;
+            margin-top:20px;
+            text-transform: capitalize;
+            letter-spacing: 8px;
+            word-spacing: 10px;
+        }
+        
+        .login-btn,.register-btn{
+            height:50px;
+            width:80%;
+            border:1px solid #285C3B;
+            margin:15px;
+            backdrop-filter: blur(20px);
+            background-color: #285C3B;
+            border-radius: 15px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 600;
+            letter-spacing: 3px;
+            font-size:18px;
+            color:white;
+            transition:0.3s;
+            padding:10px;
+        }
+        .login-btn:hover,.register-btn:hover{
+            transform:translateY(-1px);
+            background-color:#4c6225;
+            cursor:pointer;
+            color:white;
+        }
+        .text-field:focus{
+            border:1px solid #285C3B;
+            background-color: rgb(0,0,0,0.02);
+            outline:none;
+            
+        }
+        .hidden{
+            display:none;
+        }
+        .logo{
+            height:100px;
+        }
+        .title_{
+            width:100%;
+            display:flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .register-link,.login-link{
+            font-family: Georgia, serif;
+            font-weight: bold;
+            text-decoration: none;
+            color:#285C3B;
+            margin-top: 20px;
+            margin-bottom:0;
+            margin-left:0;
+            transition: 0.3s;
+        }
+        .link{
+            width:80%;
+            text-align: left;
+            padding-left:10px;
+        }
+        
+        .input-label{
+            color:#285C3B;
+            font-family: Georgia, serif;
+            font-weight: bolder;
+            align-self: flex-start;
+            margin-left:50px;
+            margin-bottom:5px;
+        }
+        
+    </style>
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+    <div class="login-container">
+        <form class="login-form">
+            <div class="card">
+                
+                <div class="title_">
+                    <a class="auth-brand" href="index.html" aria-label="The Good Neighbour home">
+                        <img src="public/img/dark-logo.png" alt="The Good Neighbour" class="logo">
+                    </a>
+                </div>
+                <a class="auth-back-home" href="index.html">← Back to Home</a>
+
+                <h1 class="title">Log In</h1>
+                    <label for="l-username" class="input-label">Username</label>
+                    <input type="text" placeholder="e.g.John" class="text-field" required id="l-username">
+
+                    <label for="l-password" class="input-label">Password</label>
+                    <input type="password" placeholder="Password" class="text-field" required id="l-password">
+
+                    <div class="link">
+                        <a href="" class="register-link">Don't have an account yet? Click here to register!</a>
+                    </div>
+                    
+                    <button type="submit" class="login-btn">Login</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="register-container hidden">
+        <form class="register-form">
+            <div class="card">
+                <div class="title_">
+                    <a class="auth-brand" href="index.html" aria-label="The Good Neighbour home">
+                        <img src="public/img/dark-logo.png" alt="The Good Neighbour" class="logo">
+                    </a>
+                </div>
+                <a class="auth-back-home" href="index.html">← Back to Home</a>
+                <h1 class="title">Register</h1>
+
+                    <label for="r-username" class="input-label">Username</label>
+                    <input type="text" placeholder="e.g.John" class="text-field" required id="r-username">
+
+                    <label for="r-password" class="input-label">Email</label>
+                    <input type="email" placeholder="e.g.abc@enterprises.com" class="text-field" required id="r-email">
+
+                    <label for="r-password" class="input-label">Password</label>
+                    <input type="password" placeholder="Password" class="text-field" required id="r-password">
+
+                    <div class="link">
+                        <a href="" class="login-link">Have an account already? Click here to login!</a>
+                    </div>
+                    <button type="submit" class="register-btn">Register</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="public/js/activity.js"></script>
+    <script>
+        const login = document.querySelector(".login-container");
+        const register = document.querySelector(".register-container");
+
+        function CheckStatus(){
+            if (localStorage.getItem("action")==="login"){
+                login.classList.remove("hidden");
+                register.classList.add("hidden");
+                document.title= "Customer Login"
+            }
+            if (localStorage.getItem("action")==="register"){
+                register.classList.remove("hidden");
+                login.classList.add("hidden");
+                document.title= "Customer Registration"
+            }
+            document.querySelector(".register-link").addEventListener('click',()=>{
+                localStorage.setItem("action","register");
+            })
+            document.querySelector(".login-link").addEventListener('click',()=>{
+                localStorage.setItem("action","login");
+            })
+        }
+
+        CheckStatus();
+        // login form data retrieval
+        
+        // registration form data retrieval
+        
+        const regForm = document.querySelector(".register-form");
+        regForm.addEventListener('submit',(e)=>{
+            let regUserName = document.getElementById("r-username").value;
+            let regEmail = document.getElementById("r-email").value;
+            let regPassword = document.getElementById("r-password").value;
+            e.preventDefault();
+            localStorage.setItem("c-username",regUserName);
+            localStorage.setItem("c-email",regEmail);
+            localStorage.setItem("c-password",regPassword);
+            localStorage.removeItem("c-authenticated");
+            logActivity("Customer " + regUserName + " registered.");
+            alert("Customer Profile Registered! Please login.");
+            localStorage.setItem("action","login");
+            CheckStatus();
+        })
+
+        const loginForm = document.querySelector(".login-form");
+        loginForm.addEventListener('submit',(e)=>{
+            e.preventDefault();
+            let logUser = document.getElementById("l-username").value;
+            let logPassword = document.getElementById("l-password").value;
+            if (localStorage.getItem("c-username")!=logUser){
+                alert("Customer not Registered! Please Register!")
+                loginForm.reset();
+            }
+            else{
+                if (logPassword!=localStorage.getItem("c-password")){
+                    alert("Wrong Username/Password Entered! Try again!");
+                    loginForm.reset();
+                }
+                else {
+                    localStorage.setItem("c-authenticated","true");
+                    logActivity("Customer " + localStorage.getItem("c-username") + " logged in.");
+                    alert("Welcome, "+localStorage.getItem("c-username")+"!");
+                    window.location.href = "index.html";
+                }
+            }
+        })
+    </script>
+</body>
+</html>

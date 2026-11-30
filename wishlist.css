@@ -1,0 +1,15 @@
+/* Wishlist button styling */
+.wishlist{
+  background:none;
+  border:none;
+  font-size:18px;
+  cursor:pointer;
+  color:#285C3B;
+  margin-right:8px;
+  transition:transform .5s ease,color .5s ease;
+}
+.wishlist.in-wishlist{
+  color:#1e452c;
+  transform:translateY(-5px);
+}
+

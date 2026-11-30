@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="public/css/admin.css">
+    <script>
+        if (localStorage.getItem("a-authenticated") !== "true") {
+            document.documentElement.style.visibility = "hidden";
+            window.location.replace("admin-login.html");
+        }
+    </script>
+</head>
+<body>
+    <nav class="navigation">
+            <div class="navbar">
+                <a href="index.html"><img src="public/img/dark-logo.png" alt="logo" id="logo"></a>
+                <div class="admin-nav-links" role="navigation" aria-label="Admin dashboard views">
+                    <a href="#overview">Dashboard</a>
+                    <a href="#customer-section">Customers</a>
+                    <a href="#vendor-section">Vendors</a>
+                    <a href="#orders-section">Orders</a>
+                    <a href="#settings-section">Settings</a>
+                    <button type="button" class="admin-logout" id="admin-logout">Log out</button>
+                </div>
+            </div>
+    </nav>
+    <div class="container">
+
+        <section id="overview">
+        <h1 class="main-title">Hello,<span class="admin-title-name">Admin.</span></h1>
+
+        <main>
+            <div class="card-container">
+                <div class="card">
+                    <div class="text">Platform Overview</div>
+                    <div class="sub-card">
+                        <h2 id="admin-vendor-count">4</h2>
+                        <p>Active vendors</p>
+                    </div>
+                    <div class="sub-card">
+                        <h2 id="admin-order-count">0</h2>
+                        <p>Orders placed</p>
+                    </div>
+                    <div class="sub-card">
+                        <h2 id="admin-customer-count">200+</h2>
+                        <p>Customers registered</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-container" id="vendor-section">
+                <div class="card">
+                    <div class="text">Vendor accounts</div>
+                    <div class="account-list" id="vendor-accounts"></div>
+                </div>
+            </div>
+
+            <div class="card-container" id="customer-section">
+                <div class="card">
+                    <div class="text">Customer accounts</div>
+                    <div class="account-list" id="customer-accounts"></div>
+                </div>
+            </div>
+
+            <div class="card-container">
+                <div class="card">
+                    <div class="text">Website activity</div>
+                    <div class="activity-list" id="activity-logs"></div>
+                </div>
+            </div>
+
+            <div class="card-container" id="orders-section">
+                <div class="card">
+                    <div class="text">Orders</div>
+                    <div class="admin-orders-wrap" id="admin-orders"></div>
+                </div>
+            </div>
+
+            <div class="card-container" id="settings-section">
+                <div class="card">
+                    <div class="text">Settings</div>
+                    <form id="admin-settings-form" class="admin-settings-form">
+                        <label for="admin-settings-username">Admin username</label>
+                        <input id="admin-settings-username" name="username" required>
+                        <label for="admin-settings-password">Admin password</label>
+                        <input id="admin-settings-password" name="password" type="password" required>
+                        <button type="submit">Save admin credentials</button>
+                        <p id="admin-settings-message" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+        </section>
+    </div>
+    <script src="public/js/activity.js"></script>
+    <script>
+        const vendorAccounts = [
+            { id: "VEND-201", store: "Sharma Farms", owner: "Rahul Sharma", status: "Active" },
+            { id: "VEND-202", store: "Desai Handicrafts", owner: "Meera Desai", status: "Active" },
+            { id: "VEND-203", store: "Singh Clothing", owner: "Karan Singh", status: "Pending Review" }
+        ];
+
+        const customerAccounts = [
+            { id: "CUST-101", name: "Rohan Sharma", email: "rohan@example.com", orders: 4 },
+            { id: "CUST-102", name: "Anita Desai", email: "anita@example.com", orders: 1 },
+            { id: "CUST-103", name: "Vikram Singh", email: "vikram@example.com", orders: 12 }
+        ];
+
+        function createAccountCard(accountType, account, accountContainer) {
+            const isVendor = accountType === "vendor";
+            const accountCard = document.createElement("div");
+            accountCard.className = "account-card";
+
+            const accountSubCards = document.createElement("div");
+            accountSubCards.className = "account-sub-cards";
+
+            const accountDetails = account.details;
+            accountDetails.forEach(function (detail) {
+                const subCard = document.createElement("div");
+                subCard.className = "account-sub-card";
+
+                const value = document.createElement("h2");
+                value.textContent = detail.value;
+                subCard.appendChild(value);
+
+                const label = document.createElement("p");
+                label.textContent = detail.label;
+                subCard.appendChild(label);
+
+                accountSubCards.appendChild(subCard);
+            });
+
+            const removeButton = document.createElement("button");
+            removeButton.className = "remove-button";
+            removeButton.type = "button";
+            removeButton.textContent = "Remove " + accountType;
+            removeButton.addEventListener("click", function () {
+                if (confirm("Remove this " + accountType + " account?")) {
+                    if (account.vendorRecordId) {
+                        const vendors = JSON.parse(localStorage.getItem("vendors") || "[]");
+                        localStorage.setItem("vendors", JSON.stringify(vendors.filter(function (vendor) {
+                            return vendor.id !== account.id;
+                        })));
+                        if (localStorage.getItem("v-username") === account.username) {
+                            ["v-authenticated", "v-username", "v-email", "v-password", "v-address"].forEach(function (key) {
+                                localStorage.removeItem(key);
+                            });
+                        }
+                    } else if (account.isRegistered) {
+                        account.keys.forEach(function (key) {
+                            localStorage.removeItem(key);
+                        });
+                    } else {
+                        const removedAccountsKey = "removed-" + accountType + "-accounts";
+                        const removedAccountIds = JSON.parse(
+                            localStorage.getItem(removedAccountsKey) || "[]"
+                        );
+                        removedAccountIds.push(account.id);
+                        localStorage.setItem(removedAccountsKey, JSON.stringify(removedAccountIds));
+                    }
+
+                    showAccount(accountType);
+                }
+            });
+
+            accountCard.appendChild(accountSubCards);
+            accountCard.appendChild(removeButton);
+            accountContainer.appendChild(accountCard);
+        }
+
+        function showAccount(accountType) {
+            const isVendor = accountType === "vendor";
+            const accountContainer = document.getElementById(
+                isVendor ? "vendor-accounts" : "customer-accounts"
+            );
+            accountContainer.innerHTML = "";
+
+            const sampleAccounts = isVendor ? vendorAccounts : customerAccounts;
+            const removedAccountsKey = "removed-" + accountType + "-accounts";
+            const removedAccountIds = JSON.parse(
+                localStorage.getItem(removedAccountsKey) || "[]"
+            );
+
+            sampleAccounts.forEach(function (sampleAccount) {
+                if (removedAccountIds.indexOf(sampleAccount.id) === -1) {
+                    let details;
+                    if (isVendor) {
+                        details = [
+                            { label: "Store", value: sampleAccount.store },
+                            { label: "Owner", value: sampleAccount.owner },
+                            { label: "Status", value: sampleAccount.status }
+                        ];
+                    } else {
+                        details = [
+                            { label: "Name", value: sampleAccount.name },
+                            { label: "Email", value: sampleAccount.email },
+                            { label: "Orders", value: sampleAccount.orders }
+                        ];
+                    }
+
+                    createAccountCard(accountType, {
+                        id: sampleAccount.id,
+                        details: details
+                    }, accountContainer);
+                }
+            });
+
+            const storedVendors = JSON.parse(localStorage.getItem("vendors") || "[]");
+            if (isVendor && Array.isArray(storedVendors)) {
+                storedVendors.forEach(function (vendor) {
+                    const details = [
+                        { label: "Store", value: vendor.name || vendor.username },
+                        { label: "Owner", value: vendor.username },
+                        { label: "Email", value: vendor.email || "Not provided" },
+                        { label: "Address", value: vendor.location || "Not provided" },
+                        { label: "Status", value: "Registered" }
+                    ];
+                    createAccountCard(accountType, {
+                        id: vendor.id,
+                        username: vendor.username,
+                        vendorRecordId: true,
+                        details: details
+                    }, accountContainer);
+                });
+            }
+
+            const usernameKey = isVendor ? "v-username" : "c-username";
+            const emailKey = isVendor ? "v-email" : "c-email";
+            const username = localStorage.getItem(usernameKey);
+            const alreadyListed = isVendor && Array.isArray(storedVendors) &&
+                storedVendors.some(function (vendor) { return vendor.username === username; });
+
+            if (username && !alreadyListed) {
+                const profileKeys = isVendor
+                    ? ["v-authenticated", "v-username", "v-email", "v-password", "v-address"]
+                    : ["c-authenticated", "c-username", "c-email", "c-password"];
+                const details = [
+                    { label: "Username", value: username },
+                    { label: "Email", value: localStorage.getItem(emailKey) || "Not provided" }
+                ];
+
+                if (isVendor) {
+                    details.push({
+                        label: "Address",
+                        value: localStorage.getItem("v-address") || "Not provided"
+                    });
+                }
+
+                createAccountCard(accountType, {
+                    isRegistered: true,
+                    keys: profileKeys,
+                    details: details
+                }, accountContainer);
+            }
+
+            if (accountContainer.children.length === 0) {
+                const emptyMessage = document.createElement("p");
+                emptyMessage.className = "empty-message";
+                emptyMessage.textContent = "No " + accountType + " accounts.";
+                accountContainer.appendChild(emptyMessage);
+            }
+        }
+
+        function updateOverview() {
+            const vendors = JSON.parse(localStorage.getItem("vendors") || "[]");
+            const orders = JSON.parse(localStorage.getItem("orders") || "[]");
+            const registeredVendorCount = Array.isArray(vendors) ? vendors.length : 0;
+            const orderCount = Array.isArray(orders) ? orders.length : 0;
+            document.getElementById("admin-vendor-count").textContent =
+                String(Math.max(4, registeredVendorCount));
+            document.getElementById("admin-order-count").textContent = String(orderCount);
+            document.getElementById("admin-customer-count").textContent =
+                localStorage.getItem("c-username") ? "1+" : "200+";
+        }
+
+        function showOrders() {
+            const container = document.getElementById("admin-orders");
+            const orders = JSON.parse(localStorage.getItem("orders") || "[]");
+            container.innerHTML = "";
+            if (!Array.isArray(orders) || orders.length === 0) {
+                const emptyMessage = document.createElement("p");
+                emptyMessage.className = "empty-message";
+                emptyMessage.textContent = "No orders have been placed yet.";
+                container.appendChild(emptyMessage);
+                return;
+            }
+
+            const table = document.createElement("table");
+            table.className = "admin-orders-table";
+            const header = table.createTHead().insertRow();
+            ["Order", "Date", "Customer", "Products", "Total", "Status"].forEach(function (label) {
+                const cell = document.createElement("th");
+                cell.textContent = label;
+                header.appendChild(cell);
+            });
+            const body = table.createTBody();
+            orders.forEach(function (order) {
+                const row = body.insertRow();
+                const products = (Array.isArray(order.items) ? order.items : []).map(function (item) {
+                    if (!item || typeof item !== "object") return String(item || "Item");
+                    const name = item.name || item.productName || "Product";
+                    const quantity = Number(item.quantity);
+                    const vendor = item.vendorName ? " · " + item.vendorName : "";
+                    return name + (Number.isFinite(quantity) && quantity > 0 ? " × " + quantity : "") + vendor;
+                }).join(", ");
+                const customerName = order.customerName || order.customerUsername || "—";
+                const customer = order.customerEmail
+                    ? customerName + " (" + order.customerEmail + ")"
+                    : customerName;
+                [
+                    order.id || "—",
+                    order.createdAt || order.date
+                        ? new Date(order.createdAt || order.date).toLocaleString()
+                        : "—",
+                    customer,
+                    products || "—",
+                    "₹" + Number(order.total || 0).toFixed(2),
+                    order.status || "Pending"
+                ].forEach(function (value) {
+                    row.insertCell().textContent = value;
+                });
+            });
+            container.appendChild(table);
+        }
+
+        const adminSettingsForm = document.getElementById("admin-settings-form");
+        document.getElementById("admin-settings-username").value =
+            localStorage.getItem("a-username") || "";
+        document.getElementById("admin-settings-password").value =
+            localStorage.getItem("a-password") || "";
+        adminSettingsForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            const username = document.getElementById("admin-settings-username").value.trim();
+            const password = document.getElementById("admin-settings-password").value;
+            if (!username || !password.trim()) {
+                document.getElementById("admin-settings-message").textContent =
+                    "Enter both an admin username and password.";
+                return;
+            }
+            localStorage.setItem("a-username", username);
+            localStorage.setItem("a-password", password);
+            document.getElementById("admin-settings-message").textContent =
+                "Admin credentials saved.";
+            logActivity("Admin credentials updated.");
+            showActivities("activity-logs");
+        });
+
+        showAccount("vendor");
+        showAccount("customer");
+        updateOverview();
+        showOrders();
+        showActivities("activity-logs");
+
+        document.getElementById("admin-logout").addEventListener("click", function () {
+            logActivity("Admin logged out.");
+            localStorage.removeItem("a-authenticated");
+            window.location.replace("admin-login.html");
+        });
+    </script>
+</body>
+</html>

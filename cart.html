@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart · The Good Neighbour</title>
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="product.css" />
+  <link rel="stylesheet" href="cart.css" />
+</head>
+<body class="cart-body">
+  <!-- DEDICATED CART TOP BAR (NO MAIN NAVBAR) -->
+  <header class="cart-top-nav">
+    <div class="cart-nav-inner">
+      <a href="index.html" class="cart-back-btn">
+        <span class="back-arrow">&larr;</span> Back to Shopping
+      </a>
+      <div class="cart-brand-title">
+        <a href="index.html" class="brand-logo">
+          <img src="light-logo.png" alt="The Good Neighbour" class="brand-logo-image">
+        </a>
+      </div>
+      <a href="index.html" class="cart-continue-btn">
+        Continue Shopping &rarr;
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN CART CONTAINER -->
+  <main class="cart-main-container">
+    <div class="cart-page-title-row">
+      <h1>Shopping Cart <span id="cart-item-count" class="cart-count-pill">(0 items)</span></h1>
+      <p class="cart-subtitle">Review your farm-fresh produce and handcrafted artisan items before checkout.</p>
+    </div>
+
+    <!-- Active Cart: 2-Column Grid -->
+    <div id="cart-content-grid" class="cart-content-grid">
+      <!-- Left: Items List -->
+      <section class="cart-items-section">
+        <div class="cart-table-head">
+          <span>Product Details</span>
+          <span style="text-align:center;">Quantity</span>
+          <span style="text-align:right;">Subtotal</span>
+        </div>
+        <div id="cart-items-list" class="cart-items-list"></div>
+
+        <div class="cart-items-footer">
+          <button type="button" class="clear-cart-link" onclick="clearEntireCart()">Clear All Items</button>
+          <a href="index.html" class="keep-shopping-link">&larr; Add More Items</a>
+        </div>
+      </section>
+
+      <!-- Right: Order Summary Card -->
+      <aside class="cart-summary-section">
+        <div class="order-summary-card">
+          <h3>Order Summary</h3>
+          <div class="summary-line">
+            <span>Items Subtotal</span>
+            <strong id="summary-subtotal">₹0.00</strong>
+          </div>
+          <div class="summary-line discount-line">
+            <span>Discount Savings</span>
+            <strong id="summary-discount">-₹0.00</strong>
+          </div>
+          <div class="summary-line">
+            <span>Estimated Delivery</span>
+            <strong id="summary-delivery">FREE</strong>
+          </div>
+
+          <div class="delivery-threshold-bar">
+            <span id="delivery-text">🎉 You qualify for <strong>FREE Delivery</strong>!</span>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div class="summary-line total-line">
+            <span>Total Amount</span>
+            <strong id="summary-total">₹0.00</strong>
+          </div>
+
+          <!-- Promo Code Box -->
+          <div class="promo-box">
+            <input type="text" id="promo-input" placeholder="Promo code (e.g. HARVEST10)" autocomplete="off" />
+            <button type="button" onclick="applyPromo()">Apply</button>
+          </div>
+          <div id="promo-msg" class="promo-msg"></div>
+
+          <button type="button" id="proceed-checkout-btn" class="checkout-submit-btn" onclick="goToCheckout()">
+            Proceed to Checkout &rarr;
+          </button>
+
+          <div class="checkout-guarantee">
+            <span>🔒 256-Bit SSL Encrypted Checkout</span>
+            <span>🌿 Direct Local Farmers &amp; Crafters Support</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Empty Cart State -->
+    <div id="cart-empty-view" class="cart-empty-view" style="display:none;">
+      <div class="empty-icon-wrap">🛒</div>
+      <h2>Your Shopping Cart is Empty</h2>
+      <p>Looks like you haven't added any fresh harvest products or items yet</p>
+      <a href="index.html" class="hero-btn" style="display:inline-block;margin-top:10px;">
+        Explore Marketplace &amp; Start Shopping &rarr;
+      </a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer></footer>
+
+  <script src="data.js"></script>
+  <script src="footer.js"></script>
+  <script>
+    let activePromoDiscountPercent = 0;
+
+    function renderCartPage() {
+      const cart = getCart();
+      const entries = Object.entries(cart).filter(([id, item]) => item.quantity > 0);
+      const gridEl = document.getElementById('cart-content-grid');
+      const emptyEl = document.getElementById('cart-empty-view');
+      const countEl = document.getElementById('cart-item-count');
+      const listEl = document.getElementById('cart-items-list');
+
+      const totalItemCount = entries.reduce((sum, [id, item]) => sum + item.quantity, 0);
+      countEl.textContent = `(${totalItemCount} item${totalItemCount === 1 ? '' : 's'})`;
+
+      if (entries.length === 0) {
+        if (gridEl) gridEl.style.display = 'none';
+        if (emptyEl) emptyEl.style.display = 'block';
+        updBadge();
+        return;
+      }
+
+      if (gridEl) gridEl.style.display = 'grid';
+      if (emptyEl) emptyEl.style.display = 'none';
+
+      let rawSubtotal = 0;
+      let totalOldSubtotal = 0;
+
+      listEl.innerHTML = entries.map(([idStr, cartItem]) => {
+        const id = parseInt(idStr);
+        const p = PRODUCTS.find(prod => prod.id === id);
+        if (!p) return '';
+
+        const qty = cartItem.quantity;
+        const vendor = vendorForProduct(p);
+        const lineTotal = p.price * qty;
+        const lineOldTotal = (p.old || p.price) * qty;
+        rawSubtotal += lineTotal;
+        totalOldSubtotal += lineOldTotal;
+
+        const oldPriceHtml = (p.old && p.old > p.price) 
+          ? `<s class="cart-item-old-price">${CUR}${formatOldPrice(p)}</s>` 
+          : '';
+
+        return `
+          <div class="cart-item-row" data-id="${p.id}">
+            <!-- Product Info -->
+            <div class="cart-prod-info">
+              <div class="cart-thumb-wrap">
+                <img src="${photo(p)}" alt="${p.name}" class="cart-thumb-img" onerror="imgFallback(this, '${p.cat}')" />
+              </div>
+              <div class="cart-prod-text">
+                <span class="cart-item-cat">${(CATS[p.cat] && CATS[p.cat][0]) || p.cat}</span>
+                <h4 class="cart-item-name">${p.name}</h4>
+                <span class="cart-item-unit">${p.unit}</span>
+                <span class="cart-item-unit">Sold by ${escapeHtml(cartItem.vendorName || vendor.name)} · ${escapeHtml(cartItem.vendorType || vendor.type)}</span>
+                <div class="cart-item-price-unit">
+                  <strong>${CUR}${formatPrice(p)}</strong>
+                  ${oldPriceHtml}
+                </div>
+              </div>
+            </div>
+
+            <!-- Quantity Stepper -->
+            <div class="cart-qty-controls">
+              <div class="qty-stepper-box">
+                <button type="button" class="qty-btn" onclick="changeCartItemQty(${p.id}, -1)">&minus;</button>
+                <span class="qty-val-display">${qty}</span>
+                <button type="button" class="qty-btn" onclick="changeCartItemQty(${p.id}, 1)">&#43;</button>
+              </div>
+              <button type="button" class="cart-remove-btn" onclick="removeCartItem(${p.id})">
+                🗑 Remove
+              </button>
+            </div>
+
+            <!-- Line Total -->
+            <div class="cart-line-total">
+              ${CUR}${lineTotal.toFixed(2)}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Calculations
+      const catalogSavings = Math.max(0, totalOldSubtotal - rawSubtotal);
+      const promoSavings = (rawSubtotal * activePromoDiscountPercent);
+      const totalSavings = catalogSavings + promoSavings;
+      
+      const deliveryFee = rawSubtotal >= FREE_DELIVERY_THRESHOLD_INR ? 0 : DELIVERY_FEE_INR;
+      const finalTotal = Math.max(0, rawSubtotal - promoSavings) + deliveryFee;
+
+      // Update Order Summary
+      document.getElementById('summary-subtotal').textContent = `${CUR}${rawSubtotal.toFixed(2)}`;
+      
+      const discEl = document.getElementById('summary-discount');
+      if (totalSavings > 0) {
+        discEl.textContent = `-${CUR}${totalSavings.toFixed(2)}`;
+        discEl.parentElement.style.display = 'flex';
+      } else {
+        discEl.parentElement.style.display = 'none';
+      }
+
+      const delEl = document.getElementById('summary-delivery');
+      const delText = document.getElementById('delivery-text');
+      if (deliveryFee === 0) {
+        delEl.textContent = 'FREE';
+        delText.innerHTML = `🎉 You qualify for <strong>FREE Delivery</strong>!`;
+      } else {
+        delEl.textContent = `${CUR}${deliveryFee.toFixed(2)}`;
+        const remaining = (FREE_DELIVERY_THRESHOLD_INR - rawSubtotal).toFixed(2);
+        delText.innerHTML = `Add <strong>${CUR}${remaining}</strong> more to get <strong>FREE Delivery</strong>!`;
+      }
+
+      document.getElementById('summary-total').textContent = `${CUR}${finalTotal.toFixed(2)}`;
+
+      updBadge();
+    }
+
+    function changeCartItemQty(id, delta) {
+      const cart = getCart();
+      const current = cart[id] ? cart[id].quantity : 0;
+      const next = current + delta;
+      if (next <= 0) {
+        delete cart[id];
+      } else {
+        cart[id].quantity = Math.min(99, next);
+      }
+      persistCart(cart);
+      renderCartPage();
+    }
+
+    function removeCartItem(id) {
+      const cart = getCart();
+      delete cart[id];
+      persistCart(cart);
+      const p = PRODUCTS.find(prod => prod.id === id);
+      toast(`Removed ${p ? p.name : 'Item'} from cart`);
+      renderCartPage();
+    }
+
+    function clearEntireCart() {
+      if (confirm('Are you sure you want to remove all items from your cart?')) {
+        localStorage.removeItem('cart');
+        toast('Cart cleared');
+        renderCartPage();
+      }
+    }
+
+    function applyPromo() {
+      const code = (document.getElementById('promo-input').value || '').trim().toUpperCase();
+      const msg = document.getElementById('promo-msg');
+      if (code === 'HARVEST10' || code === 'FRESH10') {
+        activePromoDiscountPercent = 0.10;
+        msg.textContent = '✓ 10% promo discount applied!';
+        msg.className = 'promo-msg success';
+        renderCartPage();
+      } else if (code === 'SAVE20') {
+        activePromoDiscountPercent = 0.20;
+        msg.textContent = '✓ 20% promo discount applied!';
+        msg.className = 'promo-msg success';
+        renderCartPage();
+      } else if (!code) {
+        msg.textContent = 'Please enter a valid code.';
+        msg.className = 'promo-msg error';
+      } else {
+        msg.textContent = 'Invalid promo code. Try HARVEST10.';
+        msg.className = 'promo-msg error';
+      }
+    }
+
+    function goToCheckout() {
+      if (!requireCustomerAuthentication('Please log in as a customer before checking out.')) {
+        return;
+      }
+      const cart = getCart();
+      const hasItems = Object.values(cart).some(item => Number(item.quantity) > 0);
+      if (!hasItems) {
+        return;
+      }
+
+      localStorage.setItem('checkoutPromoDiscountPercent', String(activePromoDiscountPercent));
+      window.location.href = 'paymentoptions.html';
+    }
+
+    window.addEventListener('DOMContentLoaded', renderCartPage);
+  </script>
+</body>
+</html>

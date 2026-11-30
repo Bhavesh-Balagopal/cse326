@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmation · The Good Neighbour</title>
+  <link rel="stylesheet" href="home.css" />
+  <style>
+    .order-wrapper {
+      max-width: 680px;
+      margin: 50px auto;
+      padding: 0 24px;
+      min-height: 50vh;
+    }
+    @keyframes orderEnter {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .order-card {
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 20px;
+      border: 1px solid rgba(40, 92, 59, 0.1);
+      box-shadow: 0 8px 30px rgba(38, 48, 31, 0.08);
+      text-align: center;
+      animation: orderEnter 0.5s ease both;
+    }
+    .order-card .check-icon {
+      font-size: 3.5rem;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+    .order-card h2 {
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .order-card p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin: 8px 0;
+    }
+    .order-details-box {
+      background: #F4F7F4;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 24px 0;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    .order-details-box p {
+      margin: 6px 0;
+      display: flex;
+      justify-content: space-between;
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  
+  <nav class="navbar"></nav>
+
+  <main class="order-wrapper">
+    <div class="order-card">
+      <span class="check-icon">🎉</span>
+      <h2>Order Confirmed!</h2>
+      <p>Thank you for shopping with The Good Neighbour.</p>
+      <p>Your fresh items and artisanal crafts will be prepared with care.</p>
+      
+      <div class="order-details-box">
+        <p><span>Order Number:</span> <strong id="order-id">#HC-89421</strong></p>
+        <p><span>Estimated Delivery:</span> <strong>Today (Within 30 Minutes)</strong></p>
+        <p><span>Payment:</span> <strong id="order-payment">—</strong></p>
+        <p><span>Order total:</span> <strong id="order-total">—</strong></p>
+        <p><span>Delivering to:</span> <strong id="order-address">—</strong></p>
+        <p><span>Status:</span> <strong style="color:var(--primary);">Preparing Your Order</strong></p>
+      </div>
+
+      <a href="index.html" class="btn-primary" style="margin-top:10px;">Return to Marketplace →</a>
+    </div>
+  </main>
+
+  <footer></footer>
+
+  <script src="data.js"></script>
+  <script src="nav.js"></script>
+  <script src="footer.js"></script>
+  <script src="public/js/activity.js"></script>
+  <script>
+    (function () {
+    if (!requireCustomerAuthentication('Please log in as a customer to view your orders.')) return;
+
+    const savedOrder = createCheckoutOrder();
+    const savedOrders = readLocalStorageJson('orders', []);
+    const latestOrder = savedOrder || (Array.isArray(savedOrders) ? savedOrders : []).find(function (order) {
+      return order.id === localStorage.getItem('latestOrderId');
+    });
+    const orderIdEl = document.getElementById('order-id');
+    if (orderIdEl) orderIdEl.textContent = latestOrder ? latestOrder.id : '—';
+
+    const paymentMethods = {
+      upi: 'UPI (demo)',
+      card: 'Card (demo)',
+      cod: 'Cash on Delivery'
+    };
+    document.getElementById('order-payment').textContent =
+      paymentMethods[localStorage.getItem('checkoutPaymentMethod')] || 'Not specified';
+    const total = Number(localStorage.getItem('checkoutTotal'));
+    document.getElementById('order-total').textContent =
+      Number.isFinite(total) && total > 0 ? `₹${total.toFixed(2)}` : '—';
+    document.getElementById('order-address').textContent =
+      localStorage.getItem('checkoutAddress') || '—';
+
+    
+    localStorage.removeItem('cart');
+    localStorage.removeItem('checkoutPromoDiscountPercent');
+    updBadge();
+    })();
+  </script>
+</body>
+</html>

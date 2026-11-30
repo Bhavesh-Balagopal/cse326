@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account · The Good Neighbour</title>
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="customer-dashboard.css">
+  <script>
+    var customerUsername = localStorage.getItem('c-username');
+    if (localStorage.getItem('c-authenticated') !== 'true' ||
+        !customerUsername || !customerUsername.trim()) {
+      localStorage.setItem('action', 'login');
+      window.location.replace('customer.html');
+    }
+  </script>
+</head>
+<body>
+  <nav class="navbar"></nav>
+
+  <main class="customer-dashboard">
+    <header class="customer-dashboard-heading">
+      <div>
+        <p class="dashboard-kicker">Your account</p>
+        <h1>My Profile &amp; Orders</h1>
+        <p>Update your details and keep track of your marketplace orders.</p>
+      </div>
+      <div class="customer-dashboard-links">
+        <a href="index.html">Continue shopping</a>
+        <a href="category.html">Browse all products</a>
+      </div>
+    </header>
+
+    <section class="customer-dashboard-card" aria-labelledby="profile-heading">
+      <div class="customer-section-heading">
+        <div>
+          <h2 id="profile-heading">Profile</h2>
+          <p>Manage the details connected to your account.</p>
+        </div>
+        <button type="button" class="customer-signout-btn" id="customer-signout">Sign Out</button>
+      </div>
+
+      <form id="customer-profile-form" class="customer-profile-form">
+        <label for="customer-display-name">
+          Display name
+          <input id="customer-display-name" name="name" type="text" required maxlength="80">
+        </label>
+        <label for="customer-email">
+          Email
+          <input id="customer-email" name="email" type="email" required maxlength="160">
+        </label>
+        <label class="customer-address-field" for="customer-address">
+          Address
+          <textarea id="customer-address" name="address" rows="3" maxlength="240"></textarea>
+        </label>
+        <div class="customer-profile-actions">
+          <button type="submit" class="customer-primary-btn">Save Profile</button>
+          <p id="customer-profile-message" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="customer-dashboard-card" aria-labelledby="orders-heading">
+      <div class="customer-section-heading">
+        <div>
+          <h2 id="orders-heading">My Orders</h2>
+          <p>Orders placed using this customer account.</p>
+        </div>
+      </div>
+
+      <p class="customer-orders-error" id="customer-orders-error" role="status" hidden></p>
+      <p class="customer-orders-empty" id="customer-orders-empty" hidden>
+        You have no orders yet. <a href="category.html">Explore the marketplace</a>.
+      </p>
+      <div class="customer-orders-table-wrap" id="customer-orders-table-wrap">
+        <table class="customer-orders-table">
+          <thead>
+            <tr>
+              <th scope="col">Order ID</th>
+              <th scope="col">Date</th>
+              <th scope="col">Items &amp; Vendors</th>
+              <th scope="col">Total</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody id="customer-orders"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer></footer>
+
+  <script src="data.js"></script>
+  <script src="nav.js"></script>
+  <script src="footer.js"></script>
+  <script src="public/js/activity.js"></script>
+  <script src="customer-dashboard.js"></script>
+</body>
+</html>

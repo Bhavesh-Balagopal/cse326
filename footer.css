@@ -1,0 +1,150 @@
+/* ========================================================
+   THE GOOD NEIGHBOUR - FOOTER STYLES
+   ======================================================== */
+
+footer {
+  position: relative;
+  margin-top: 60px;
+  background: #285C3B;
+  color: #ffffff;
+  padding: 60px 0 30px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.footer-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.footer-content > div:first-child {
+  max-width: 420px;
+}
+
+.brand.light {
+  color: #ffffff;
+  font-family: Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.footer-logo-image {
+  display: block;
+  height: 42px;
+  width: auto;
+  max-width: 220px;
+}
+
+.brand.light span {
+  color: #F4F7F4;
+}
+
+.footer-content .info {
+  color: #d1dfcf;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+.category {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+}
+
+.category-title {
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+  color: #ffffff;
+  font-family: Georgia, serif;
+}
+
+.footer-link {
+  color: #c4d6c1;
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.footer-link:hover {
+  color: #ffffff;
+  transform: translateX(4px);
+  display: inline-block;
+}
+
+.footer-bottom-container {
+  max-width: 1280px;
+  margin: 40px auto 0;
+  padding: 24px 24px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.85rem;
+  color: #a3baa0;
+}
+
+.footer-social-container {
+  display: flex;
+  gap: 20px;
+}
+
+.social-link {
+  color: #c4d6c1;
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: color 0.2s;
+}
+
+.social-link:hover {
+  color: #ffffff;
+}
+
+.footer-credit {
+  max-width: 1280px;
+  margin: 20px auto 0;
+  padding: 0 24px;
+  font-size: 0.78rem;
+  color: #8fa68c;
+  text-align: center;
+}
+
+.admin-login-link {
+  color: #ffffff;
+  font-weight: 600;
+  transition: color 0.5s ease, transform 0.5s ease;
+}
+
+.admin-login-link:hover {
+  color: #F4F7F4;
+  transform: translateY(-3px);
+}
+
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    gap: 30px;
+  }
+  .footer-bottom-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-social-container {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

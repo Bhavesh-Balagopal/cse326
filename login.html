@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In · The Good Neighbour</title>
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="product.css">
+  <style>
+    .login-container {
+      min-height: calc(100vh - 220px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .login-wrapper {
+      max-width: 440px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 40px 36px;
+      box-shadow: 0 10px 35px rgba(38, 48, 31, 0.08);
+      border: 1px solid rgba(40, 92, 59, 0.12);
+      box-sizing: border-box;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .login-icon-top {
+      font-size: 2.8rem;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .login-wrapper h2 {
+      color: var(--primary);
+      font-size: 2rem;
+      font-family: Georgia, serif;
+      margin-bottom: 6px;
+    }
+
+    .login-wrapper p.login-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Demo Credentials Banner */
+    .demo-hint-box {
+      background: #F4F7F4;
+      border: 1px solid #e2ddce;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 22px;
+      font-size: 0.82rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .demo-hint-text strong {
+      color: var(--primary);
+    }
+
+    .demo-autofill-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .demo-autofill-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Form Elements */
+    .login-form .form-group {
+      margin-bottom: 18px;
+    }
+
+    .login-form label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .login-form input[type="text"],
+    .login-form input[type="password"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #dcd7c7;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #ffffff;
+      color: var(--ink);
+      box-sizing: border-box;
+    }
+
+    .login-form input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(40, 92, 59, 0.12);
+    }
+
+    .toggle-pwd-btn {
+      position: absolute;
+      right: 12px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      color: #8c897f;
+      padding: 4px;
+    }
+
+    /* Error & Success Messages */
+    .auth-alert {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .auth-alert.error {
+      display: block;
+      background: #fde8e4;
+      color: var(--accent);
+      border: 1px solid rgba(200, 85, 61, 0.2);
+    }
+
+    .auth-alert.success {
+      display: block;
+      background: #eaf4ed;
+      color: var(--primary);
+      border: 1px solid rgba(40, 92, 59, 0.2);
+    }
+
+    .login-form button.submit-login-btn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 13px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      transition: all 0.2s;
+      box-shadow: 0 4px 14px rgba(40, 92, 59, 0.22);
+    }
+
+    .login-form button.submit-login-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(40, 92, 59, 0.3);
+    }
+
+    /* Already Signed In View */
+    .already-logged-box {
+      text-align: center;
+      display: none;
+    }
+
+    .already-logged-box h3 {
+      font-family: Georgia, serif;
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .already-logged-box p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .logged-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-return-store {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-return-store:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-signout {
+      background: transparent;
+      border: 1.5px solid #dcd7c7;
+      color: var(--ink);
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      transition: all 0.2s;
+    }
+
+    .btn-signout:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+  </style>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar"></nav>
+
+  <main class="login-container">
+    <div class="login-wrapper">
+      <!-- Active Sign In Form -->
+      <div id="loginSection">
+        <div class="login-header">
+          <span class="login-icon-top">🌿</span>
+          <h2>Welcome Back</h2>
+          <p class="login-sub">Sign in to your The Good Neighbour account</p>
+        </div>
+
+        <!-- Demo Hint Box -->
+        <div class="demo-hint-box">
+          <div class="demo-hint-text">
+            Demo ID: <strong>hrutwika</strong><br>
+            Password: <strong>hello123</strong>
+          </div>
+          <button type="button" class="demo-autofill-btn" onclick="fillDemoCredentials()">Auto-fill</button>
+        </div>
+
+        <div id="authAlert" class="auth-alert"></div>
+
+        <form id="loginForm" class="login-form">
+          <div class="form-group">
+            <label for="username">Username or ID</label>
+            <div class="input-wrap">
+              <input type="text" id="username" name="username" placeholder="Enter username (hrutwika)" required autocomplete="username" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <input type="password" id="password" name="password" placeholder="Enter password (hello123)" required autocomplete="current-password" />
+              <button type="button" class="toggle-pwd-btn" onclick="togglePasswordVisibility()" aria-label="Show or hide password">👁</button>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-login-btn">Sign In &rarr;</button>
+        </form>
+      </div>
+
+      <!-- Already Signed In View -->
+      <div id="alreadyLoggedInSection" class="already-logged-box">
+        <span class="login-icon-top">👋</span>
+        <h3>Hello, <span id="currentUserName">Hrutwika</span>!</h3>
+        <p>You are currently signed in to The Good Neighbour.</p>
+        <div class="logged-actions">
+          <a href="index.html" class="btn-return-store">Continue Shopping &rarr;</a>
+          <button type="button" class="btn-signout" onclick="handleLogout()">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer></footer>
+
+  <script src="data.js"></script>
+  <script src="nav.js"></script>
+  <script src="footer.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>
